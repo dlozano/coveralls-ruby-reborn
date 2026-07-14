@@ -41,6 +41,12 @@ SimpleCov.start do
   add_filter %r{/.bundle/}
 end
 
+# simplecov >= 1.0 auto-installs a blanket spec/test/features/autotest filter
+# (the "test_frameworks" profile) that would otherwise override the
+# fixture-aware filter above and drop this suite's spec/fixtures/* files.
+# Documented opt-out: https://github.com/simplecov-ruby/simplecov#default-filters
+SimpleCov.remove_filter(%r{\A(test|features|spec|autotest)/}) if SimpleCov.respond_to?(:remove_filter)
+
 # Leave this require after SimpleCov.start
 require 'coveralls'
 

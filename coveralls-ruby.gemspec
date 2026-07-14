@@ -26,7 +26,13 @@ Gem::Specification.new do |gem|
 
   gem.required_ruby_version = '>= 2.6'
 
-  gem.add_dependency 'simplecov', '~> 0.22.0'
+  # TEMPORARY: widened from '~> 0.22.0' to also allow simplecov 1.0, which
+  # restores Ruby 3.0 support via a patched fork (see
+  # dlozano/simplecov#feature/restore-ruby-3_0-support). lib/ only uses
+  # stable SimpleCov API (formatter=, ResultMerger.merged_result, add_filter,
+  # start, root) that's unchanged (or kept as a working deprecated alias) in
+  # 1.0, so this is not expected to need any code changes here.
+  gem.add_dependency 'simplecov', '>= 0.22.0', '< 2.0'
   gem.add_dependency 'term-ansicolor', '~> 1.7'
   gem.add_dependency 'thor', '~> 1.2'
   gem.add_dependency 'tins', '~> 1.32'
